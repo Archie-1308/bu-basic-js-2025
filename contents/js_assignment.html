@@ -2,50 +2,172 @@
 <html>
 
 <head>
-    <title>JS - Assignment</title>
-    <style>
+  <title>JS - Assignment</title>
+  <style>
     body {
       font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.6;
     }
-    #todoList {
-      list-style-type: none;
-      padding: 0;
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
     }
-    #todoList li {
-      margin: 5px 0;
-      font-size: 16px;
+
+    h3 {
+      margin-top: 25px;
     }
+
+    input[type="text"] {
+      padding: 8px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    input[type="button"] {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px;
+      background-color: #1976d2;
+      color: white;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    input[type="button"]:hover {
+      background-color: #0d47a1;
+    }
+
+    #btnClearAllTodos {
+      background-color: #d32f2f;
+    }
+
+    #btnClearAllTodos:hover {
+      background-color: #9a0007;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      border: 1px solid #ddd;
+    }
+
+    thead td {
+      background-color: #1976d2;
+      color: white;
+      font-weight: bold;
+      padding: 8px;
+    }
+
+    td {
+      padding: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
     .completed {
       text-decoration: line-through;
       color: gray;
+    }
+
+    img {
+      width: 350px;
+      display: block;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 6px 12px;
+      border: 1px solid #ccc;
+      background-color: #eee;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background-color: #ddd;
     }
   </style>
 </head>
 
 <body>
 
-    <button onclick="window.history.back();">Back</button>
+  <button onclick="window.history.back();">Back</button>
+
+  <h1>Assignment</h1>
+
+  <h3>Create the simple to-do list with UI and functions below</h3>
+  <img src="./../images/assignment-todo.png" alt="Todo Example">
+
+  <ul>
+    <li>One input text for user to input the todo information (task)</li>
+    <li>'Add' button: to add new item with text from input. Once new item added, clear input text.</li>
+    <li>Once checkbox mark as checked, the detail of to-do item will be strikethrough</li>
+    <li>'Clear all todos' button: to clear all todo items from list</li>
+  </ul>
+
+  <h3>Your solution for assignment</h3>
+
+  <input id="txtEnterYourTask" type="text" placeholder="Enter Your Task" />
+  <input id="btnAdd" type="button" value="Add" onclick="add()" />
+  <input id="btnClearAllTodos" type="button" value="Clear All Todos" onclick="ClearAllTodos()" />
+
+  <table id="todoTable">
+    <thead>
+      <tr>
+        <td>Task</td>
+      </tr>
+    </thead>
+    <tbody id="todoBody">
+      <tr>
+        <td><input type="checkbox" onchange="toggleStrike(this)"> Wash Car</td>
+      </tr>
+      <tr>
+        <td><input type="checkbox" onchange="toggleStrike(this)"> Go To Groceries</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
     
-    <h1>Assignment</h1>
+    function add() {
+      let task = document.getElementById('txtEnterYourTask').value.trim();
+      if (task === '') {
+        alert('Please enter a task!');
+        return;
+      }
 
-    <h3>Create the simple to-do list with UI and functions below
-    </h3>
-    <img src="./../images/assignment-todo.png">
-    </p>
-    <ul>
-        <li>One input text for user to input the todo information (task)
-        </li>
-        <li>'Add' button: to add new item with text from input. Once new item added, clear input text.
-        </li>
-        <li>Once checkbox mark as checked, the detail of to-do item will be strikethrough
-        </li>
-        <li>
-            'Clear all todos' button: to clear all todo items from list
-        </li>
-    </ul>
+      let tbody = document.getElementById('todoBody');
+      let newRow = document.createElement('tr');
+      let newCell = document.createElement('td');
+      newCell.innerHTML = `<input type="checkbox" onchange="toggleStrike(this)"> ${task}`;
+      newRow.appendChild(newCell);
+      tbody.appendChild(newRow);
 
+      document.getElementById('txtEnterYourTask').value = '';
+    }
 
-    <h3>Your solution for assignment</h3>
+    
+    function toggleStrike(checkbox) {
+      if (checkbox.checked) {
+        checkbox.parentElement.classList.add('completed');
+      } else {
+        checkbox.parentElement.classList.remove('completed');
+      }
+    }
+
+    
+    function ClearAllTodos() {
+      document.getElementById('todoBody').innerHTML = '';
+      document.getElementById('txtEnterYourTask').value = '';
+    }
+  </script>
 
 </body>
 
