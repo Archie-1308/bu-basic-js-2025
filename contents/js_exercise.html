@@ -50,6 +50,41 @@
 
     <h2>Your solution for exercise</h2>
 
+
+    
+    <input id="txtFirstname" type="text" placeholder="Enter first Name"/>
+    <input id="txtLastname" type="text" placeholder="Enter last Name"/>
+    <input id="btnAdd" type="button" value="Add"/>
+    <input id="btsResetInputs" type="button" value="ResetInputs"/>
+    <input id="btsResetTable" type="button" value="ResetTable"/>
+
+
+    <table>
+        <thead>
+            <tr>
+                <td>Firstname</td>
+                <td>Lastname</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>John</td>
+                <td>Smith</td>
+            </tr>
+            
+        </tbody>
+    </table>
+    
+    <script>
+        function ResetInputs(){
+            document.getElementById('txtFirstname').value = '';
+
+    }
+    function add(){
+        let firstname = document.getElementById('txtFirstname').value;
+        let lastname = document.getElementById('txtLastname').value;
+    }
+    </script>
 </body>
 
 </html>
